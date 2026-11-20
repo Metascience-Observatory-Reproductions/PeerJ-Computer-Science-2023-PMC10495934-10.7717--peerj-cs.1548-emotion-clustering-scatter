@@ -75,6 +75,16 @@ Plot coordinates as stored in the PDF (published) and as generated, first three 
 <tr><td>3</td><td>300</td><td>black</td><td>196.73</td><td>196.73</td><td>100.56</td><td>100.56</td></tr>
 </table>
 
+## Figure overlays
+
+Red ring: a published dot the generator reproduces. Black `+`: the generated value, at the generated Feature1 and Feature2 (the middle of the ring when the match holds). Grey ring: a dot that is not reproduced (none in this figure; `python make_overlays.py`).
+
+![Figure 2: 300 of 300 points reproduced](overlays/figure_2_overlay.png)
+Figure 2 of Rui 2023 (CC BY 4.0), with markers added.
+
+![Figure 2, cluster 1 close-up: 37 points](overlays/figure_2_zoom_cluster1.png)
+Figure 2 of Rui 2023 (CC BY 4.0), with markers added (close-up of cluster 1).
+
 ## Supporting observations
 
 `python checks.py` prints each of these.
@@ -180,6 +190,7 @@ cover the rest of the reproduction.
 | `compare.csv` | draw indices, published, exact generated value and difference for every coordinate |
 | `checks.py` | free fit, stream layout, offset scan, fill colours, silhouette, supplementary code scan |
 | `readme_tables.py` | builds the table in this README from `compare.csv` |
+| `make_overlays.py`, `overlays/` | draws the reproduced points and generated values on Figure 2 of the article PDF (needs PyMuPDF, matplotlib and `sources/paper/`); writes the PNGs in `overlays/` |
 | `requirements.txt` | `numpy` |
 | `sources/` | the downloaded article PDF and supplementary archive, not committed |
 | `rngdetect_replay_kit/` | the `rngdetect` replay kit: `published_values.csv` (each matched value with its sheet and cell), `replay.py`, and the `compare.csv` they write |
@@ -190,6 +201,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
+python make_overlays.py
 octave --no-gui --quiet replay.m
 cd rngdetect_replay_kit && python replay.py
 ```
